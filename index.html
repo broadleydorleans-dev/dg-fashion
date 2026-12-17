@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DG Fashion | Mode & Élégance</title>
+
+<meta name="description" content="DG Fashion, votre boutique de vêtements pour toute la famille. Découvrez nos collections et commandez sur WhatsApp.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #f20b82;
+  --dark: #111111;
+  --light: #fff6fb;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: #222;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 20px 12px;
+  text-align: center;
+  border-bottom: 3px solid var(--pink);
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+header p {
+  color: #ddd;
+  font-size: 12px;
+  margin-top: 8px;
+  letter-spacing: 3px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  background: white;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.topbar a {
+  text-decoration: none;
+  color: #222;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #ffd4e9, #fff, #ffe8f3);
+}
+
+.hero .small {
+  color: var(--pink);
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin: 18px 0;
+}
+
+.hero h1 span {
+  color: var(--pink);
+}
+
+.hero p {
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #c90067;
+}
+
+section {
+  padding: 35px 15px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-title span {
+  color: var(--pink);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.category {
+  padding: 18px 5px;
+  text-align: center;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #ffc1df;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.category.active,
+.category:hover {
+  background: var(--pink);
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.product {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000012;
+  padding-bottom: 15px;
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.product h3 {
+  font-size: 15px;
+  margin: 12px 8px;
+}
+
+.price {
+  color: var(--pink);
+  font-weight: bold;
+  font-size: 17px;
+  margin: 10px;
+}
+
+.product button {
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 12px;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.product button:hover {
+  background: var(--pink);
+}
+
+.cart {
+  background: white;
+  border: 1px solid #ffd1e6;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.cart p {
+  margin: 12px 0;
+}
+
+.cart-total {
+  color: var(--pink);
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.remove {
+  color: #c90067;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.contact {
+  background: #ffe0ef;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.contact p {
+  margin: 15px 0;
+}
+
+.wa-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+  margin: 20px auto;
+}
+
+.wa {
+  background: #159b51;
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+footer span {
+  color: var(--pink);
+}
+
+@media (min-width: 700px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 50px;
+  }
+
+  section {
+    padding: 50px 8%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DG <span>Fashion</span> 👑</div>
+  <p>MODE • ÉLÉGANCE • CONFIANCE</p>
+</header>
+
+<nav class="topbar">
+  <a href="#">Accueil</a>
+  <a href="#categories">Catégories</a>
+  <a href="#boutique">Boutique</a>
+  <a href="#panier">Panier 🛒</a>
+</nav>
+
+<div class="hero">
+  <div class="small">BIENVENUE CHEZ DG FASHION</div>
+
+  <h1>Révélez votre <span>élégance</span></h1>
+
+  <p>
+    La mode, le style et la confiance.<br>
+    Découvrez des vêtements pour toute la famille.
+  </p>
+
+  <a href="#boutique" class="btn">
+    Découvrir la collection →
+  </a>
+</div>
+
+<section id="categories">
+  <h2 class="section-title">Nos <span>Catégories</span></h2>
+
+  <div class="categories">
+    <button class="category active"
+      onclick="filterProducts('Tous',this)">
+      Tout
+    </button>
+
+    <button class="category"
+      onclick="filterProducts('Femme',this)">
+      👗 Femme
+    </button>
+
+    <button class="category"
+      onclick="filterProducts('Homme',this)">
+      👔 Homme
+    </button>
+
+    <button class="category"
+      onclick="filterProducts('Enfant',this)">
+      🧒 Enfant
+    </button>
+
+    <button class="category"
+      onclick="filterProducts('Accessoires',this)">
+      👜 Accessoires
+    </button>
+  </div>
+</section>
+
+<section id="boutique">
+  <h2 class="section-title">
+    Notre <span>Collection</span>
+  </h2>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section id="panier">
+  <h2 class="section-title">
+    Mon <span>Panier 🛒</span>
+  </h2>
+
+  <div class="cart">
+    <div id="cartList">
+      <p>Votre panier est vide.</p>
+    </div>
+
+    <p class="cart-total">
+      Total : <span id="total">0</span> HTG
+    </p>
+
+    <button class="btn" onclick="checkout(0)">
+      Commander sur WhatsApp
+    </button>
+
+    <br><br>
+
+    <button class="remove" onclick="clearCart()">
+      Vider le panier
+    </button>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Une commande ou une question ?</h2>
+
+  <p>Contactez DG Fashion directement sur WhatsApp.</p>
+
+  <div class="wa-buttons">
+
+    <a class="wa"
+       href="https://wa.me/50942529292"
+       target="_blank">
+      WhatsApp 1 : 42 52 92 92
+    </a>
+
+    <a class="wa"
+       href="https://wa.me/50937496674"
+       target="_blank">
+      WhatsApp 2 : 37 49 66 74
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <h2>DG <span>Fashion</span> 👑</h2>
+
+  <p>Mode • Élégance • Confiance</p>
+
+  <p>Haïti 🇭🇹</p>
+
+  <br>
+
+  <p>© 2026 DG Fashion. Tous droits réservés.</p>
+</footer>
+
+<script>
+
+// PRODUITS DE DEMONSTRATION
+// Remplace-les par les vrais articles de la boutique.
+
+const products = [
+  {
+    name: "Robe Élégante",
+    price: 2000,
+    category: "Femme",
+    image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    name: "Chemise Homme",
+    price: 1500,
+    category: "Homme",
+    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    name: "Robe Enfant",
+    price: 1200,
+    category: "Enfant",
+    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=500&q=80"
+  },
+  {
+    name: "Sac Élégant",
+    price: 2500,
+    category: "Accessoires",
+    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"
+  }
+];
+
+let cart = [];
+
+function displayProducts(category = "Tous") {
+
+  const list = document.getElementById("productList");
+
+  list.innerHTML = "";
+
+  products.forEach((p, i) => {
+
+    if (category !== "Tous" &&
+        p.category !== category) return;
+
+    list.innerHTML += `
+      <div class="product">
+
+        <img src="${p.image}" alt="${p.name}">
+
+        <h3>${p.name}</h3>
+
+        <div class="price">
+          ${p.price.toLocaleString()} HTG
+        </div>
+
+        <button onclick="addToCart(${i})">
+          Ajouter 🛒
+        </button>
+
+      </div>
+    `;
+  });
+}
+
+function filterProducts(category, button) {
+
+  document.querySelectorAll(".category")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  displayProducts(category);
+}
+
+function addToCart(index) {
+
+  cart.push(products[index]);
+
+  updateCart();
+
+  alert("Article ajouté au panier !");
+}
+
+function updateCart() {
+
+  const list = document.getElementById("cartList");
+
+  list.innerHTML = "";
+
+  let total = 0;
+
+  if (cart.length === 0) {
+
+    list.innerHTML = "<p>Votre panier est vide.</p>";
+
+  }
+
+  cart.forEach((p, i) => {
+
+    total += p.price;
+
+    list.innerHTML += `
+      <p>
+        ${p.name} — ${p.price.toLocaleString()} HTG
+
+        <button class="remove"
+          onclick="removeItem(${i})">
+          ✖
+        </button>
+      </p>
+    `;
+  });
+
+  document.getElementById("total")
+    .textContent = total.toLocaleString();
+}
+
+function removeItem(index) {
+
+  cart.splice(index, 1);
+
+  updateCart();
+}
+
+function clearCart() {
+
+  cart = [];
+
+  updateCart();
+}
+
+function checkout(number) {
+
+  if (cart.length === 0) {
+
+    alert("Votre panier est vide !");
+
+    return;
+  }
+
+  let message = "Bonjour DG Fashion ! Je souhaite commander :\n\n";
+
+  let total = 0;
+
+  cart.forEach(p => {
+
+    message += "- " + p.name + " : " +
+      p.price.toLocaleString() + " HTG\n";
+
+    total += p.price;
+  });
+
+  message += "\nTotal : " + total.toLocaleString() + " HTG";
+
+  message += "\n\nMerci de me confirmer la disponibilité.";
+
+  let phone = number === 1
+    ? "50937496674"
+    : "50942529292";
+
+  window.open(
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+displayProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
